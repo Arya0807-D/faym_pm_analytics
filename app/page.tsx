@@ -289,7 +289,7 @@ WHERE pct_rank <= 0.10;`;
           </div>
         </section>
 
-
+      </div>
       {/* Section 4: PRD & Product Strategy - Sourcing Return Automation Agent */}
 <section className="bg-slate-900/80 border border-slate-800 rounded-xl p-6 shadow-xl mb-12">
   <div className="flex items-center space-x-3 mb-6 border-b border-slate-800 pb-4">
