@@ -290,6 +290,63 @@ WHERE pct_rank <= 0.10;`;
         </section>
 
       </div>
+      {/* Section 4: PRD & Product Strategy - Sourcing Return Automation Agent */}
+<section className="bg-slate-900/80 border border-slate-800 rounded-xl p-6 shadow-xl mb-12">
+  <div className="flex items-center space-x-3 mb-6 border-b border-slate-800 pb-4">
+    <div className="p-2 bg-indigo-500/10 rounded-lg border border-indigo-500/20 text-indigo-400">
+      <Code className="w-5 h-5" />
+    </div>
+    <div>
+      <h2 className="text-xl font-bold text-white">Section 4: PRD & Automation Agent Strategy</h2>
+      <p className="text-slate-400 text-sm">Browser Automation Agent for Multi-Item Returns (Amazon & Flipkart)</p>
+    </div>
+  </div>
+
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    {/* Architecture Overview */}
+    <div className="bg-slate-950/60 p-5 rounded-lg border border-slate-800">
+      <h3 className="text-md font-semibold text-indigo-300 mb-3">1. Execution Workflow & Multi-Item Logic</h3>
+      <ul className="text-xs text-slate-300 space-y-2 list-disc pl-4">
+        <li><strong>Task Ingestion:</strong> Reads pending items from Excel (Status: <code>To Do</code> / <code>Pending</code>).</li>
+        <li><strong>Flow Detection:</strong> Dynamically toggles between Batch Flow (Amazon) and Sequential Flow (Flipkart/Amazon per-SKU micro-flow).</li>
+        <li><strong>Line-Item Granularity:</strong> Captures <code>Return ID</code>, <code>Status</code>, and <code>Refund Amount</code> per SKU.</li>
+        <li><strong>Write-Back Loop:</strong> Immediately logs execution status, timestamps, and errors per item into Excel.</li>
+      </ul>
+    </div>
+
+    {/* Bot Avoidance & Edge Cases */}
+    <div className="bg-slate-950/60 p-5 rounded-lg border border-slate-800">
+      <h3 className="text-md font-semibold text-indigo-300 mb-3">2. Partial-Success & Bot-Detection Mitigations</h3>
+      <ul className="text-xs text-slate-300 space-y-2 list-disc pl-4">
+        <li><strong>Item Isolation:</strong> Out-of-window or failed SKUs are flagged for human review without halting valid line-item returns in the same order.</li>
+        <li><strong>Human Emulation:</strong> Random delays (1.5s–4s), non-linear cursor movements, and organic typing cadence.</li>
+        <li><strong>Session Persistence:</strong> Browser fingerprinting rotation, residential proxies, and session cookie reuse to bypass bot flags on Amazon/Flipkart.</li>
+      </ul>
+    </div>
+  </div>
+
+  {/* Excel Schema Table */}
+  <div className="bg-slate-950/60 p-4 rounded-lg border border-slate-800">
+    <h3 className="text-sm font-semibold text-slate-200 mb-3">Excel Write-Back Data Schema (Line-Item Level)</h3>
+    <div className="overflow-x-auto">
+      <table className="w-full text-xs text-left text-slate-300">
+        <thead className="bg-slate-900 text-slate-400 uppercase text-[10px]">
+          <tr>
+            <th className="p-2 border-b border-slate-800">Field</th>
+            <th className="p-2 border-b border-slate-800">Source</th>
+            <th className="p-2 border-b border-slate-800">Description / Logic</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-800/50">
+          <tr><td className="p-2 text-indigo-400">Platform / Order ID / SKU</td><td className="p-2">Input</td><td className="p-2">Pre-filled identifiers to locate order and match item</td></tr>
+          <tr><td className="p-2 text-indigo-400">Return ID & Status</td><td className="p-2">Agent Captured</td><td className="p-2">Placed / Failed / Out of window</td></tr>
+          <tr><td className="p-2 text-indigo-400">Refund Amount</td><td className="p-2">Agent Captured</td><td className="p-2">Parsed value from platform confirmation screen</td></tr>
+          <tr><td className="p-2 text-indigo-400">Task Status & Log</td><td className="p-2">Agent Written</td><td className="p-2">Done / Needs Human Review + Execution Timestamp</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
     </main>
   );
 }
