@@ -1,5 +1,5 @@
 "use client";
-
+import "./globals.css";
 import React, { useState } from "react";
 import { Check, Copy, Code, Database, BarChart3, Users, Award } from "lucide-react";
 
